@@ -424,6 +424,115 @@
   margin-top: 28px;
 }
 
+.home-sponsors {
+  padding: clamp(92px, 12vw, 152px) 0;
+  background: var(--bg);
+}
+
+.home-sponsors .eyebrow {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.sponsors-grid > li {
+  display: flex;
+}
+
+.sponsor-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 24px 24px 20px;
+  transition: border-color 260ms var(--ease), box-shadow 320ms var(--ease), transform 260ms var(--ease);
+}
+
+.sponsor-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 260ms var(--ease);
+}
+
+.sponsor-card:hover,
+.sponsor-card:focus-visible {
+  border-color: #d2d2d7;
+  box-shadow: 0 24px 48px -32px rgba(0, 0, 0, .24);
+  transform: translateY(-3px);
+}
+
+.sponsor-card:hover::before,
+.sponsor-card:focus-visible::before {
+  opacity: 1;
+}
+
+.sponsor-card__mark {
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px 22px;
+}
+
+.sponsor-card__mark img {
+  max-width: 100%;
+  max-height: 82px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.sponsor-card__mark img.sponsor-card__img--badge {
+  max-height: 122px;
+}
+
+.sponsor-card__meta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+}
+
+.sponsor-card__meta h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+
+.sponsor-card__meta > span {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.sponsor-card__meta > span span {
+  display: inline-block;
+  transition: transform 180ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.sponsor-card:hover .sponsor-card__meta > span span,
+.sponsor-card:focus-visible .sponsor-card__meta > span span {
+  transform: translateX(5px);
+}
+
 .home-join {
   padding: clamp(76px, 10vw, 120px) 0;
   background: var(--black);
@@ -1142,6 +1251,8 @@
 
   @supports (animation-timeline: view()) {
     .home-story__layout > div,
+    .home-sponsors .section-intro,
+    .sponsors-grid > li,
     .home-join__layout,
     .event-group,
     .team-feature > div,
@@ -1210,6 +1321,10 @@
   .section-intro,
   .home-story__layout,
   .team-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .sponsors-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1429,6 +1544,13 @@
   .home-hero__photo img {
     transform: none;
     transition: none;
+  }
+
+  .sponsor-card,
+  .sponsor-card::before,
+  .sponsor-card__meta > span span {
+    transition: none;
+    transform: none;
   }
 
   ::view-transition-group(*),
